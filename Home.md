@@ -4,7 +4,9 @@ The Mindfulness Monitor was a project that focused on a creating a device to ide
 One of the most challenging parts of the hardware setup was retrieving ECG data. As mentioned in the blog posts for this project, a soldered circuit board was designed for retrieving ECG data (Figure 1). This included an alternative board using an ECG breakout board (AD8232) due to the original circuit being too sensitive (Figure 2). It is important to note that due to time being a large constraint, the device demo was all done using the breakout board design.
 
 Figure 1: ECG circuit board
-![](https://paste.pics/9d1cec2ba54a70f8fdd4627de37cf99d)
+
+![](https://i.paste.pics/4C3D6.png)
+
 Figure 2: Packaged ECG breakout board circuit board on top of Raspberry Pi
 
 Design for the ECG board was done after research and consulting our customer, Dr. Gooneratne, and TA mentor, Chris, in order to figure out the best approach for this. Other designs suggested by other tutorials were also made on a breadboard to test which basic design would yield the best results. Electrodes straight from the body to the oscilloscope were tested to see what sort of signal was output from the commercially available electrodes and standard stereo jack, which was used to easily connect to the breadboard. This step was important in discerning if the electrode leads used were appropriate and how much amplification would be needed. A raw signal between the estimated values of 1 to 10 mV was seen on the oscilloscope.
