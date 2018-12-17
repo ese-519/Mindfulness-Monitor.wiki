@@ -17,6 +17,26 @@ Figure 3. Soldered circuit board with ADC and modular inputs
 
 While the original ECG circuit was tested and proved to work multiple times, this was not reliable in yielding a strong enough signal due to its sensitivity. Additionally, all parts required 15V of power not including the Raspberry Pi. The breakout board design, made allowances for a smaller overall design in addition to being powered straight off the Raspberry Pi eliminating the need for an external power source. If anything were to change on the original ECG circuit, it would be to go straight from an amplifier and filter noise via software (digital signal processing). 
 
-Body: Software
+The main idea is to separate the stage of designing the software pipeline. 
+The best scenario is the have one processing streaming the data continuously and in the meantime, have different processor to handle the data processing and result displaying.
+ The entire structure should be isolated and maintain some functionality if one higher level part goes wrong and it would also be a lot easier for engineers to debug. Numpy is our first choice for data processing as it is powerful and robust as a python library. 
+
+https://i.paste.pics/4C780.png
+
+Figure 4. Closed loop system design
+
+The first thing to understand is to enable low cost inter process communication. As a rule of thumb there are generally three ways to do inter-processing communication (IPC) share memory, sockets and pipes. Each one has its own preferred environment. For personal preferences, the memory mapping is chosen because it has better performance which transmitting large data and could be used across platform. Using share memory would require the build-in python mmap module and the documentation is well written on python official documentation. 
+
+The second part is to pick up the signal and process the signal, as the signal is very noise as the hardware filter is broken and the only few solutions left to calibrate the signal. Two stages of filter are designed – the bandpass filter and the smoothing filter which are both achieved using Scipy-signal package. 
+
+https://i.paste.pics/4C787.png
+
+Figure 5. Part of data processing code for reference
+
+The third part is to design the main functionality based on the request of our client. The criteria are hardcoded and the program should only be allowed to jump into next stage till each stage condition is satisfied. To reduce the noise, the first 30 seconds data is abandoned and the stage baseline has been settled when the previous stage transition condition satisfied. The movement signal is very hard to calibrate thus it is not taken into consideration. The ECG signal is pretty clean and is relatively easy to measure the peaks inside interval. The respiratory signal is relatively noisy and it is hard to find the peak. One probable solution is to decrease the sampling frequency which might help to smooth the signal but our team lacks time to detail the process. 
+
+The last part is to design the visual feedback system. In this part, the pygame package is used to integrate with the incoming data. The color is displayed based on the decision data coming from the main functionality pipeline. The value will get updated every time the new states kicks in. The color change is mapped into a region of 1D heat value and mapped back to RGB values. Though the color changing is not smooth, a good idea is to improve the time for each color changing stage. 
+
+Due to the limitation of time and human power, there are still tons of parts missing and hence there are still plenty of things could be achieved in the future. The blocking part of share memory is not designed as there is no need for high concurrency right now (But would still take into consideration in the future for high performance).  The data is saved into Numpy array on the disk which might now be the best solution. (Either a small local database or cloud is better option). Besides, it also brings the consideration whether it is possible just fork one process and pass the data which could be easier to manage and handle instead of going towards multi-processing. After all every software design is based on the measurements of cost and gain. 
 
 In general, the problems we faced were dealt with accordingly. Due to a short amount of time to complete this project as a whole, there is a lot of room for improvement.
