@@ -21,7 +21,7 @@ The main idea is to separate the stage of designing the software pipeline.
 The best scenario is the have one processing streaming the data continuously and in the meantime, have different processor to handle the data processing and result displaying.
  The entire structure should be isolated and maintain some functionality if one higher level part goes wrong and it would also be a lot easier for engineers to debug. Numpy is our first choice for data processing as it is powerful and robust as a python library. 
 
-https://i.paste.pics/4C780.png
+![](https://i.paste.pics/4C78A.png)
 
 Figure 4. Closed loop system design
 
@@ -29,7 +29,7 @@ The first thing to understand is to enable low cost inter process communication.
 
 The second part is to pick up the signal and process the signal, as the signal is very noise as the hardware filter is broken and the only few solutions left to calibrate the signal. Two stages of filter are designed – the bandpass filter and the smoothing filter which are both achieved using Scipy-signal package. 
 
-https://i.paste.pics/4C787.png
+![](https://i.paste.pics/4C787.png)
 
 Figure 5. Part of data processing code for reference
 
