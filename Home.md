@@ -40,3 +40,7 @@ The last part is to design the visual feedback system. In this part, the pygame 
 Due to the limitation of time and human power, there are still tons of parts missing and hence there are still plenty of things could be achieved in the future. The blocking part of share memory is not designed as there is no need for high concurrency right now (But would still take into consideration in the future for high performance).  The data is saved into Numpy array on the disk which might now be the best solution. (Either a small local database or cloud is better option). Besides, it also brings the consideration whether it is possible just fork one process and pass the data which could be easier to manage and handle instead of going towards multi-processing. After all every software design is based on the measurements of cost and gain. 
 
 In general, the problems we faced were dealt with accordingly. Due to a short amount of time to complete this project as a whole, there is a lot of room for improvement.
+
+Please refer to these websites for more references.
+Blog website: http://www.evanjdesign.com/
+DevPost website: https://devpost.com/software/mindfulness-monitor-1qhv4j
